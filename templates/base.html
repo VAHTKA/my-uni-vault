@@ -79,9 +79,11 @@
           {{ icon("bell") }} <span>Reminders</span>
         </a>
         {% if can_personal %}
+        {% if not settings.hide_grades %}
         <a href="{{ url_for('exams') }}" class="rail {{ 'active' if request.endpoint == 'exams' }}" title="Exams">
           {{ icon("award") }} <span>Exams</span>
         </a>
+        {% endif %}
         <a href="{{ url_for('fees') }}" class="rail {{ 'active' if request.endpoint == 'fees' }}" title="Tuition fees">
           {{ icon("wallet") }} <span>Tuition fees</span>
         </a>
@@ -142,7 +144,7 @@
     <a href="{{ url_for('files') }}" class="{{ 'active' if request.endpoint in ('files', 'preview') }}">{{ icon("home") }}<span>Files</span></a>
     <a href="{{ url_for('timetable') }}" class="{{ 'active' if request.endpoint in ('timetable', 'timetable_edit') }}">{{ icon("calendar") }}<span>Timetable</span></a>
     <a href="{{ url_for('reminders') }}" class="{{ 'active' if request.endpoint == 'reminders' }}">{{ icon("bell") }}<span>Reminders</span></a>
-    {% if can_personal %}<a href="{{ url_for('exams') }}" class="{{ 'active' if request.endpoint == 'exams' }}">{{ icon("award") }}<span>Exams</span></a>
+    {% if can_personal %}{% if not settings.hide_grades %}<a href="{{ url_for('exams') }}" class="{{ 'active' if request.endpoint == 'exams' }}">{{ icon("award") }}<span>Exams</span></a>{% endif %}
     <a href="{{ url_for('fees') }}" class="{{ 'active' if request.endpoint == 'fees' }}">{{ icon("wallet") }}<span>Fees</span></a>
     <a href="{{ url_for('ebwise') }}" class="{{ 'active' if request.endpoint and request.endpoint.startswith('ebwise') }}"><span class="icon-wrap">{{ icon("megaphone") }}{% if ebwise_unseen %}<b class="notif-badge">{{ ebwise_unseen }}</b>{% endif %}</span><span>eBwise</span></a>{% endif %}
     <a href="{{ url_for('search') }}" class="{{ 'active' if request.endpoint == 'search' }}">{{ icon("search") }}<span>Search</span></a>

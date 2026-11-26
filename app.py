@@ -1575,6 +1575,9 @@ def ebwise_general():
 @app.route("/exams")
 @personal_required
 def exams():
+    if load_settings().get("hide_grades"):
+        flash("Grades are temporarily hidden. Turn them back on in Settings when you're ready.", "error")
+        return redirect(url_for("files"))
     return render_template("exams.html", portal=load_portal())
 
 
@@ -1700,6 +1703,8 @@ def settings_page():
             settings["utc_offset"] = int(offset) if offset.is_integer() else offset
         if theme in THEMES:
             settings["theme"] = theme
+        if can_personal():
+            settings["hide_grades"] = request.form.get("hide_grades") == "on"
         try:
             save_settings(settings)
             flash("Settings saved.", "success")

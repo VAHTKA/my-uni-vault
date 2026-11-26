@@ -40,6 +40,12 @@
         </select>
         <div class="hint">Supabase stores times in UTC; they are converted to this zone for display.</div>
       </div>
+      {% if can_personal %}
+      <div class="field">
+        <label class="check"><input type="checkbox" name="hide_grades" {{ "checked" if settings.hide_grades }}> Hide the Exams / grades section</label>
+        <div class="hint">Removes it from the sidebar and phone tabs until you uncheck this.</div>
+      </div>
+      {% endif %}
       <div class="form-footer">
         <button type="submit" class="btn btn-primary">Save changes</button>
       </div>
