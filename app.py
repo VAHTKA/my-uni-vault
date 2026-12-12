@@ -1045,11 +1045,23 @@ def index():
 @login_required
 def files(folder):
     folder = clean_path(folder)
+    # The sidebar needs the vault's root listing too; fetch it in the background
+    # so that round trip overlaps with this folder's own, instead of waiting for
+    # one to finish before starting the other (that wait is what "opening a
+    # chapter" felt like: two Supabase calls back to back).
+    root_job = None
+    if folder and not _fresh(_list_cache.get(user_root())):
+        root_job = _pool.submit(list_cached, user_root())
     try:
         folders, file_list = list_folder(folder)
     except Exception as e:
         flash(f"Could not load this folder: {e}", "error")
         folders, file_list = [], []
+    if root_job:
+        try:
+            root_job.result()
+        except Exception:
+            pass
 
     # The home page gets a greeting and today's timetable.
     home = None
