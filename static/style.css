@@ -1516,3 +1516,45 @@ textarea.input { border-radius: 18px; }
 .eb-status th, .eb-status td { text-align: left; padding: 6px 0; border-top: 1px solid var(--border); vertical-align: top; }
 .eb-status th { width: 38%; color: var(--muted); font-weight: 500; padding-right: 12px; }
 .eb-orig { display: inline-block; margin-top: 6px; }
+
+/* attendance: fixed status colours (same in both themes, never re-themed) */
+:root {
+  --att-good: #0aac23; --att-good-soft: color-mix(in srgb, #0aac23 16%, transparent); --att-good-ink: #ffffff;
+  --att-warning: #fbb315; --att-warning-soft: color-mix(in srgb, #fbb315 20%, transparent); --att-warning-ink: #0b0b0b;
+  --att-critical: #dc3c3d; --att-critical-soft: color-mix(in srgb, #dc3c3d 16%, transparent); --att-critical-ink: #ffffff;
+}
+.att-legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 4px 0 18px; font-size: 13px; color: var(--muted); }
+.att-key { display: inline-flex; align-items: center; gap: 7px; }
+.att-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.att-dot.good, .att-bar.att-good { background: var(--att-good); }
+.att-dot.warning, .att-bar.att-warning { background: var(--att-warning); }
+.att-dot.critical, .att-bar.att-critical { background: var(--att-critical); }
+
+.att-chart { padding: 22px; display: grid; gap: 22px; }
+.att-group { display: grid; gap: 8px; }
+.att-group-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.att-code { font-weight: 700; }
+.att-badge {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+}
+.att-badge .icon { width: 14px; height: 14px; }
+.att-badge.att-good { background: var(--att-good); color: var(--att-good-ink); }
+.att-badge.att-warning { background: var(--att-warning); color: var(--att-warning-ink); }
+.att-badge.att-critical { background: var(--att-critical); color: var(--att-critical-ink); }
+
+.att-row { display: grid; grid-template-columns: 90px 1fr 56px; align-items: center; gap: 12px; }
+.att-row-label { font-size: 13px; color: var(--muted); }
+.att-bar-track { height: 16px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.att-bar { display: block; height: 100%; border-radius: 999px; min-width: 10px; }
+.att-value { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+.att-badge-sm.att-good { background: var(--att-good-soft); color: var(--att-good); }
+.att-badge-sm.att-warning { background: var(--att-warning-soft); color: color-mix(in srgb, var(--att-warning) 60%, var(--text)); }
+.att-badge-sm.att-critical { background: var(--att-critical-soft); color: var(--att-critical); }
+
+@media (max-width: 700px) {
+  .att-row { grid-template-columns: 64px 1fr 50px; gap: 8px; }
+  .att-group-head { gap: 8px; }
+  .att-badge { margin-left: 0; flex: 0 0 auto; }
+}

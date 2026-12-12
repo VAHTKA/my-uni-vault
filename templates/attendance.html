@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Attendance{% endblock %}
+
+{% block topbar %}
+<div>
+  <h1>Attendance</h1>
+  <div class="muted">Current attendance % by class</div>
+</div>
+{% endblock %}
+
+{% block content %}
+{% if not data %}
+<div class="empty-state">
+  {{ icon("chart-bar") }}
+  <h2>No attendance saved yet</h2>
+  <p>Your attendance appears here once it is added.</p>
+</div>
+{% else %}
+<section class="grade-cards">
+  <div class="grade-card">
+    <span class="grade-label">Overall average</span>
+    <span class="grade-value">{{ avg }}<small>%</small></span>
+    <span class="muted">Across {{ total }} classes</span>
+  </div>
+  <div class="grade-card{{ ' owe' if at_risk }}">
+    <span class="grade-label">Below 80%</span>
+    <span class="grade-value{{ '' if at_risk else ' small' }}">{{ at_risk }}</span>
+    <span class="muted">{{ "Class%s need attention"|format('es' if at_risk != 1 else '') if at_risk else "All classes are on track" }}</span>
+  </div>
+  <div class="grade-card">
+    <span class="grade-label">Required to sit exams</span>
+    <span class="grade-value small">80%</span>
+    <span class="muted">MMU's usual bar; below it risks exam barring</span>
+  </div>
+</section>
+
+<div class="att-legend">
+  <span class="att-key"><b class="att-dot good"></b> On track (80%+)</span>
+  <span class="att-key"><b class="att-dot warning"></b> At risk (60–79%)</span>
+  <span class="att-key"><b class="att-dot critical"></b> Barring risk (&lt;60%)</span>
+</div>
+
+<div class="att-chart card">
+  {% for s in subjects %}
+  <div class="att-group">
+    <div class="att-group-head">
+      <span class="subj-dot subj c{{ s.color }}"></span>
+      <span class="att-code">{{ s.code }}</span>
+      <span class="muted">{{ s.subject }}</span>
+      <span class="att-badge att-{{ s.status }}">
+        {% if s.status == "good" %}{{ icon("check") }}{% else %}{{ icon("alert") }}{% endif %}
+        {{ s.status_label }}
+      </span>
+    </div>
+    {% for r in s.rows %}
+    <div class="att-row">
+      <span class="att-row-label">{{ r.component }}</span>
+      <span class="att-bar-track">
+        <span class="att-bar att-{{ r.status }}" style="width: {{ r.percent }}%"></span>
+      </span>
+      <span class="att-value">{{ "%.1f"|format(r.percent) }}%</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+
+<div class="section-title">All classes</div>
+<div class="card">
+  <table class="table">
+    <thead><tr><th>Code</th><th class="hide-sm">Subject</th><th>Component</th><th class="num">Attendance</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for s in subjects %}
+      {% for r in s.rows %}
+      <tr>
+        <td class="num">{{ r.code }}</td>
+        <td class="hide-sm">{{ r.subject }}</td>
+        <td>{{ r.component }}</td>
+        <td class="num">{{ "%.1f"|format(r.percent) }}%</td>
+        <td><span class="badge att-badge-sm att-{{ r.status }}">{{ r.status_label }}</span></td>
+      </tr>
+      {% endfor %}
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<p class="muted small portal-note">Copied from the university portal (CLiC){% if data.checked %}, last checked {{ data.checked | local_dt }}{% else %} on {{ data.synced | nice_date }}{% endif %}. This is not an official document.</p>
+{% endif %}
+{% endblock %}

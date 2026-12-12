@@ -101,6 +101,7 @@ PERSONAL_PATH = f"{DATA_DIR}/personal.json"
 EBWISE_PATH = f"{DATA_DIR}/ebwise.json"          # notifications copied from eBwise
 EBWISE_SEEN_PATH = f"{DATA_DIR}/ebwise_seen.json"  # which of them were opened already
 PORTAL_PATH = f"{DATA_DIR}/portal.json"  # results and fees copied from the university portal
+ATTENDANCE_PATH = f"{DATA_DIR}/attendance.json"  # per-class attendance % copied from the university portal
 PROFILE_PATH = f"{DATA_DIR}/profile.json"
 REMINDERS_PATH = f"{DATA_DIR}/reminders.json"
 USER_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
@@ -1597,6 +1598,44 @@ def exams():
 @personal_required
 def fees():
     return render_template("fees.html", portal=load_portal())
+
+
+def attendance_status(pct):
+    """(status key, label) for an attendance percentage, against the usual 80%/60% bars."""
+    if pct >= 80:
+        return "good", "On track"
+    if pct >= 60:
+        return "warning", "At risk"
+    return "critical", "Barring risk"
+
+
+@app.route("/attendance")
+@personal_required
+def attendance():
+    try:
+        data = load_json(full(ATTENDANCE_PATH), None)
+    except Exception as e:
+        flash(f"Could not load attendance: {e}", "error")
+        data = None
+
+    subjects, overall = [], []
+    if data:
+        by_code = {}
+        for r in data["rows"]:
+            by_code.setdefault(r["code"], {"code": r["code"], "subject": r["subject"],
+                                           "color": subject_color(r["code"]), "rows": []})
+            status, label = attendance_status(r["percent"])
+            by_code[r["code"]]["rows"].append(dict(r, status=status, status_label=label))
+            overall.append(r["percent"])
+        subjects = sorted(by_code.values(), key=lambda s: s["code"])
+        for s in subjects:
+            s["avg"] = round(sum(r["percent"] for r in s["rows"]) / len(s["rows"]), 1)
+            s["worst"] = min(r["percent"] for r in s["rows"])
+            s["status"], s["status_label"] = attendance_status(s["worst"])
+    avg = round(sum(overall) / len(overall), 1) if overall else None
+    at_risk = sum(1 for p in overall if p < 80)
+    return render_template("attendance.html", data=data, subjects=subjects, avg=avg,
+                           at_risk=at_risk, total=len(overall))
 
 
 @app.route("/reminders")

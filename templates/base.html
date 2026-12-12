@@ -87,6 +87,9 @@
         <a href="{{ url_for('fees') }}" class="rail {{ 'active' if request.endpoint == 'fees' }}" title="Tuition fees">
           {{ icon("wallet") }} <span>Tuition fees</span>
         </a>
+        <a href="{{ url_for('attendance') }}" class="rail {{ 'active' if request.endpoint == 'attendance' }}" title="Attendance">
+          {{ icon("chart-bar") }} <span>Attendance</span>
+        </a>
         <a href="{{ url_for('ebwise') }}" class="rail {{ 'active' if request.endpoint and request.endpoint.startswith('ebwise') }}" title="eBwise notifications">
           <span class="icon-wrap">{{ icon("megaphone") }}{% if ebwise_unseen %}<b class="notif-badge rail-dot">{{ ebwise_unseen }}</b>{% endif %}</span>
           <span>eBwise</span>{% if ebwise_unseen %}<b class="notif-badge side-count">{{ ebwise_unseen }}</b>{% endif %}
@@ -146,6 +149,7 @@
     <a href="{{ url_for('reminders') }}" class="{{ 'active' if request.endpoint == 'reminders' }}">{{ icon("bell") }}<span>Reminders</span></a>
     {% if can_personal %}{% if not settings.hide_grades %}<a href="{{ url_for('exams') }}" class="{{ 'active' if request.endpoint == 'exams' }}">{{ icon("award") }}<span>Exams</span></a>{% endif %}
     <a href="{{ url_for('fees') }}" class="{{ 'active' if request.endpoint == 'fees' }}">{{ icon("wallet") }}<span>Fees</span></a>
+    <a href="{{ url_for('attendance') }}" class="{{ 'active' if request.endpoint == 'attendance' }}">{{ icon("chart-bar") }}<span>Attend.</span></a>
     <a href="{{ url_for('ebwise') }}" class="{{ 'active' if request.endpoint and request.endpoint.startswith('ebwise') }}"><span class="icon-wrap">{{ icon("megaphone") }}{% if ebwise_unseen %}<b class="notif-badge">{{ ebwise_unseen }}</b>{% endif %}</span><span>eBwise</span></a>{% endif %}
     <a href="{{ url_for('search') }}" class="{{ 'active' if request.endpoint == 'search' }}">{{ icon("search") }}<span>Search</span></a>
     <a href="{{ url_for('settings_page') }}" class="{{ 'active' if request.endpoint == 'settings_page' }}">{{ icon("settings") }}<span>Settings</span></a>
