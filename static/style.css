@@ -1402,7 +1402,7 @@ textarea.input { border-radius: 18px; }
   .tabbar { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); padding: 6px; border-radius: 26px;
             background: var(--surface-solid); border: 1px solid var(--border); box-shadow: var(--shadow); }
   .tabbar a { border-radius: 20px; }
-  .tabbar a.active { background: var(--nav-active); color: #fff; }
+  .tabbar a.active { background: var(--nav-active); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
   .main { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
   .topbar { background: var(--surface-solid); }
   .toasts { bottom: calc(96px + env(safe-area-inset-bottom)); }
